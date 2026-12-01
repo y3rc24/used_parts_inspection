@@ -56,6 +56,38 @@
         </field>
     </record>
 
+        <record id="view_used_part_inspection_search" model="ir.ui.view">
+        <field name="name">used.part.inspection.search</field>
+        <field name="model">used.part.inspection</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Part"
+                       filter_domain="['|', ('name', 'ilike', self), ('reference', 'ilike', self)]"/>
+                <field name="part_number"/>
+                <field name="car_model"/>
+                <field name="inspector"/>
+
+                <filter name="filter_excellent" string="Excellent" domain="[('condition', '=', 'excellent')]"/>
+                <filter name="filter_good" string="Good" domain="[('condition', '=', 'good')]"/>
+                <filter name="filter_fair" string="Fair" domain="[('condition', '=', 'fair')]"/>
+                <filter name="filter_scrap" string="Scrap" domain="[('condition', '=', 'scrap')]"/>
+                <separator/>
+                <filter name="filter_available" string="Available for Sale" domain="[('is_available', '=', True)]"/>
+                <separator/>
+                <filter name="filter_branch_1" string="Branch 1" domain="[('branch', '=', 'branch_1')]"/>
+                <filter name="filter_branch_2" string="Branch 2" domain="[('branch', '=', 'branch_2')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'branch'}"/>
+                    <filter name="group_condition" string="Condition" context="{'group_by': 'condition'}"/>
+                    <filter name="group_brand" string="Car Brand" context="{'group_by': 'car_brand'}"/>
+                    <filter name="group_inspector" string="Inspector" context="{'group_by': 'inspector'}"/>
+                    <filter name="group_month" string="Inspection Month" context="{'group_by': 'inspection_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_used_part_inspection" model="ir.actions.act_window">
         <field name="name">Part Inspections</field>
         <field name="type">ir.actions.act_window</field>
