@@ -8,6 +8,9 @@
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
+        'views/menu.xml',
+        'views/part_inspection_views.xml',
+        'data/inspection_data.xml',
     ],
     'installable': True,
     'application': True,

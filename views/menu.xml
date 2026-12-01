@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_parts_inspection_root"
+              name="Parts Inspection"
+              web_icon="used_parts_inspection,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_inspection_master"
+              name="Inspections"
+              parent="menu_parts_inspection_root"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_used_part_inspection_tree" model="ir.ui.view">
+        <field name="name">used.part.inspection.tree</field>
+        <field name="model">used.part.inspection</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="car_brand"/>
+                <field name="car_model"/>
+                <field name="car_year"/>
+                <field name="condition"/>
+                <field name="branch"/>
+                <field name="inspection_date"/>
+                <field name="price" sum="Total Value"/>
+                <field name="is_available"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_used_part_inspection_form" model="ir.ui.view">
+        <field name="name">used.part.inspection.form</field>
+        <field name="model">used.part.inspection</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Part Information">
+                            <field name="reference"/>
+                            <field name="name"/>
+                            <field name="part_number"/>
+                            <field name="condition"/>
+                            <field name="is_available"/>
+                        </group>
+                        <group string="Vehicle">
+                            <field name="car_brand"/>
+                            <field name="car_model"/>
+                            <field name="car_year"/>
+                        </group>
+                        <group string="Inspection">
+                            <field name="branch"/>
+                            <field name="inspection_date"/>
+                            <field name="inspector"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="price"/>
+                        </group>
+                    </group>
+                    <group string="Inspection Notes">
+                        <field name="notes" nolabel="1" placeholder="Write the inspection result here..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_used_part_inspection" model="ir.actions.act_window">
+        <field name="name">Part Inspections</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">used.part.inspection</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record your first used part inspection!
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_used_part_inspection"
+              name="All Inspections"
+              parent="menu_inspection_master"
+              action="action_used_part_inspection"
+              sequence="10"/>
+
+</odoo>
